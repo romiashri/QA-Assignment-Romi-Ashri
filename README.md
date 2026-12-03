@@ -87,12 +87,24 @@ The [workflow](.github/workflows/playwright.yml) runs TypeScript checks and the 
 
 ### Allure reporting
 
-`npm ci` installs the Playwright integration. It writes result files to `allure-results/` alongside Playwright's built-in HTML report. Use the optional Allure 3 CLI to generate a separate report for a new run and open it locally. [Allure setup guide](https://allurereport.org/docs/playwright/)
+1. Complete [Setup and first run](#setup-and-first-run). The `npm ci` step installs the `allure-playwright` reporter, which writes raw results to `allure-results/`.
+2. Download and verify the optional Allure 3 CLI from the project folder. On first use, `npx` downloads the pinned CLI into the npm cache. [Allure setup guide](https://allurereport.org/docs/playwright/)
 
-```sh
-npx --yes --package=allure@3.22.1 -- allure run -- npm test
-npx --yes --package=allure@3.22.1 -- allure open --host 127.0.0.1 ./allure-report
-```
+   ```sh
+   npx --yes --package=allure@3.22.1 -- allure --version
+   ```
+
+3. Run the suite and generate the HTML dashboard in `allure-report/`.
+
+   ```sh
+   npx --yes --package=allure@3.22.1 -- allure run -- npm test
+   ```
+
+4. Open the dashboard in your browser.
+
+   ```sh
+   npx --yes --package=allure@3.22.1 -- allure open --host 127.0.0.1 ./allure-report
+   ```
 
 ### Visual regression
 
