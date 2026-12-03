@@ -29,13 +29,23 @@ See [TEST_PLAN.md](TEST_PLAN.md) for individual cases, steps, expected results, 
 
 2. Install the locked dependencies, install Chromium, and create your local environment file.
 
+   **macOS or Linux**
+
    ```sh
    npm ci
    npx playwright install chromium
    cp .env.example .env
    ```
 
-   On Windows PowerShell, use `Copy-Item .env.example .env` for the last command. The example contains the SauceDemo URL and public demo credentials. Keep your local `.env` out of Git.
+   **Windows PowerShell**
+
+   ```powershell
+   npm ci
+   npx playwright install chromium
+   Copy-Item .env.example .env
+   ```
+
+   The example contains the SauceDemo URL and public demo credentials. Keep your local `.env` out of Git.
 
 3. Run the full suite.
 
@@ -108,7 +118,9 @@ The [workflow](.github/workflows/playwright.yml) runs TypeScript checks and the 
 
 ### Visual regression
 
-`npm run test:visual` compares the login page with the committed Chromium baseline. The baseline was captured on macOS, and the comparison runs separately from the required suite and Linux CI. For an intentional visual change, run `npm run test:visual -- --update-snapshots=all` in the matching environment and review the resulting PNG before committing it. Open the comparison report with `npm run report:visual`. [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots)
+`npm run test:visual` compares the login page with the committed Chromium baseline from macOS. On Windows, run `npm test` for the 30 functional cases. The optional visual comparison requires a separate Windows baseline, so use the [Playwright report](#view-the-html-report) to review the functional run and `npm run report:visual` to view a generated visual report.
+
+To capture an initial baseline for another operating system or refresh a baseline after an intentional UI change, run `npm run test:visual -- --update-snapshots=all` in that environment. Review the PNG and rerun `npm run test:visual` to verify the comparison. [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots)
 
 ### Custom matcher
 
