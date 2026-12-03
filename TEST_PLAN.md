@@ -28,8 +28,8 @@ Automated in [`products.spec.ts`](tests/products.spec.ts). Sign in as the standa
 | PRODUCTS-01 | Catalog display | Open Products and inspect the catalog. | All six expected product names appear in the default A to Z order, and every card has a dollar price. | High |
 | PRODUCTS-02 | Name sort A to Z | Switch to Z to A, then select Name (A to Z). | The six product names appear in ascending alphabetical order. | Medium |
 | PRODUCTS-03 | Name sort Z to A | Select Name (Z to A). | The six product names appear in descending alphabetical order. | Medium |
-| PRODUCTS-04 | Price sort low to high | Select Price (low to high). | The six prices run from $7.99 to $49.99, including both items priced $15.99. | Medium |
-| PRODUCTS-05 | Price sort high to low | Select Price (high to low). | The six prices run from $49.99 to $7.99, including both items priced $15.99. | Medium |
+| PRODUCTS-04 | Price sort low to high | Record each catalog product and its price, then select Price (low to high). | The same products are listed in ascending numeric price order, and each keeps its original price. Either order is accepted for equally priced products. | Medium |
+| PRODUCTS-05 | Price sort high to low | Record each catalog product and its price, then select Price (high to low). | The same products are listed in descending numeric price order, and each keeps its original price. Either order is accepted for equally priced products. | Medium |
 | PRODUCTS-06 | Product details | Read the Backpack card description and price, then open the product. | An item details URL opens and shows the same name, description, and price. | High |
 
 ## Cart test cases
@@ -90,7 +90,7 @@ The visual check runs separately from the 30 functional cases because screenshot
 | Risk | Effect on the suite |
 | --- | --- |
 | Public demo availability | Network errors or SauceDemo outages can interrupt browser tests. |
-| Changes to the demo catalog | Changes to product names or prices can require updates to catalog, sorting, and checkout expectations. |
+| Changes to the demo catalog | Changes to product names can require updates to catalog and name-sort expectations. Checkout totals use fixed prices. Price-sort cases read prices from the starting catalog. |
 | Variable delay for the performance glitch account | The delayed sign-in case allows extra time for the inventory URL and title to appear. It verifies eventual sign-in. |
 
 ## Summary

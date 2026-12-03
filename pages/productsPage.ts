@@ -21,6 +21,16 @@ export class ProductsPage {
     return this.productCards.getByTestId('inventory-item-price');
   }
 
+  async readPricesByProduct(): Promise<Record<string, string>> {
+    return this.productCards.evaluateAll((cards) =>
+      Object.fromEntries(cards.map((card) => {
+        const name = card.querySelector('[data-test="inventory-item-name"]')?.textContent?.trim() ?? '';
+        const price = card.querySelector('[data-test="inventory-item-price"]')?.textContent?.trim() ?? '';
+        return [name, price] as const;
+      })),
+    );
+  }
+
   private productCard(name: string) {
     return this.productCards.filter({
       has: this.page.getByText(name, { exact: true }),

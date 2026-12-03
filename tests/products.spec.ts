@@ -9,7 +9,11 @@ const productsAlphabetically = [
   'Test.allTheThings() T-Shirt (Red)',
 ];
 
-const pricesLowToHigh = ['$7.99', '$9.99', '$15.99', '$15.99', '$29.99', '$49.99'];
+function sortPricesLowToHigh(pricesByProduct: Record<string, string>) {
+  return Object.values(pricesByProduct).sort(
+    (left, right) => Number(left.slice(1)) - Number(right.slice(1)),
+  );
+}
 
 test.describe('Products', { tag: '@regression' }, () => {
   test.beforeEach(async ({ signInAsStandardUser, productsPage }) => {
@@ -58,14 +62,26 @@ test.describe('Products', { tag: '@regression' }, () => {
   });
 
   test('sort prices from low to high', async ({ productsPage }) => {
+    await expect(productsPage.productCards).toHaveCount(productsAlphabetically.length);
+    const originalPrices = await productsPage.readPricesByProduct();
+    const expectedOrder = sortPricesLowToHigh(originalPrices);
+    expect(expectedOrder).toHaveLength(productsAlphabetically.length);
+
     await productsPage.sortBy('Price (low to high)');
 
-    await expect(productsPage.productPrices).toHaveText(pricesLowToHigh);
+    await expect(productsPage.productPrices).toHaveText(expectedOrder);
+    await expect.poll(() => productsPage.readPricesByProduct()).toEqual(originalPrices);
   });
 
   test('sort prices from high to low', async ({ productsPage }) => {
+    await expect(productsPage.productCards).toHaveCount(productsAlphabetically.length);
+    const originalPrices = await productsPage.readPricesByProduct();
+    const expectedOrder = sortPricesLowToHigh(originalPrices).reverse();
+    expect(expectedOrder).toHaveLength(productsAlphabetically.length);
+
     await productsPage.sortBy('Price (high to low)');
 
-    await expect(productsPage.productPrices).toHaveText([...pricesLowToHigh].reverse());
+    await expect(productsPage.productPrices).toHaveText(expectedOrder);
+    await expect.poll(() => productsPage.readPricesByProduct()).toEqual(originalPrices);
   });
 });
