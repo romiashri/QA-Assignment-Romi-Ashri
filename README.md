@@ -29,20 +29,10 @@ See [TEST_PLAN.md](TEST_PLAN.md) for individual cases, steps, expected results, 
 
 2. Install the locked dependencies, install Chromium, and create your local environment file.
 
-   **macOS or Linux**
-
    ```sh
    npm ci
    npx playwright install chromium
    cp .env.example .env
-   ```
-
-   **Windows PowerShell**
-
-   ```powershell
-   npm ci
-   npx playwright install chromium
-   Copy-Item .env.example .env
    ```
 
    The example contains the SauceDemo URL and public demo credentials. Keep your local `.env` out of Git.
@@ -118,9 +108,9 @@ The [workflow](.github/workflows/playwright.yml) runs TypeScript checks and the 
 
 ### Visual regression
 
-`npm run test:visual` compares the login page with the committed Chromium baseline from macOS. On Windows, run `npm test` for the 30 functional cases. The optional visual comparison requires a separate Windows baseline, so use the [Playwright report](#view-the-html-report) to review the functional run and `npm run report:visual` to view a generated visual report.
+`npm run test:visual` compares the SauceDemo login page with the shared [Chromium baseline](visual/login.visual.spec.ts-snapshots/login-page-chromium.png). The comparison allows up to 1,200 differing pixels. All operating systems use the same reference file, and differences in fonts or rendering can still exceed that tolerance. This optional check runs separately from the 30 functional tests in `npm test`.
 
-To capture an initial baseline for another operating system or refresh a baseline after an intentional UI change, run `npm run test:visual -- --update-snapshots=all` in that environment. Review the PNG and rerun `npm run test:visual` to verify the comparison. [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots)
+Use `npm run report:visual` to open the comparison report. After an intentional UI change, run `npm run test:visual -- --update-snapshots=all` to update the shared baseline. Review the new PNG before committing it. [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots)
 
 ### Custom matcher
 
@@ -133,7 +123,7 @@ To capture an initial baseline for another operating system or refresh a baselin
 | [`tests/`](tests/) | Five spec files with the scenarios and assertions |
 | [`pages/`](pages/) | Page Object Model classes with page-specific locators and actions |
 | [`fixtures/`](fixtures/) | Typed Playwright fixtures that inject page objects and a helper that reads environment variables |
-| [`visual/`](visual/) | Optional login screenshot test and its macOS Chromium baseline |
+| [`visual/`](visual/) | Optional login screenshot test and its shared Chromium baseline |
 | [`.github/workflows/`](.github/workflows/) | GitHub Actions workflow for the required suite |
 | `playwright-report/` | Generated HTML report |
 | `test-results/` | Generated run artifacts, including screenshots and retained videos from failures |

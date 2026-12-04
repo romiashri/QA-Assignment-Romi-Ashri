@@ -7,5 +7,7 @@ test('login page matches the reference screenshot', async ({ baseURL, page, logi
 
   await loginPage.open();
   await expect(loginPage.loginButton).toBeVisible();
-  await expect(page).toHaveScreenshot('login-page.png', { animations: 'disabled' });
+  await expect(page).toHaveScreenshot('login-page.png', { 
+    animations: 'disabled',
+    maxDiffPixels: 1200 });
 });
